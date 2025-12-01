@@ -1,16 +1,24 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { BookOpen, Sparkles, Volume2, Loader2, Coffee, Flower2, Crown } from "lucide-react";
+import { BookOpen, Sparkles, Volume2, Loader2, Settings } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { languages, getTranslation } from "@/lib/translations";
 
 interface WordResult {
   word: string;
@@ -24,11 +32,30 @@ const Index = () => {
   const [result, setResult] = useState<WordResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [showDialog, setShowDialog] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [userLang, setUserLang] = useState("ar");
+  const [targetLang, setTargetLang] = useState("en");
 
   const phoneNumber = "967773226263";
 
+  useEffect(() => {
+    const savedUserLang = localStorage.getItem("userLang");
+    const savedTargetLang = localStorage.getItem("targetLang");
+    if (savedUserLang) setUserLang(savedUserLang);
+    if (savedTargetLang) setTargetLang(savedTargetLang);
+  }, []);
+
+  const saveLanguageSettings = () => {
+    localStorage.setItem("userLang", userLang);
+    localStorage.setItem("targetLang", targetLang);
+    setShowSettings(false);
+    toast.success(getTranslation(userLang, 'successMessage'));
+  };
+
+  const t = (key: string) => getTranslation(userLang, key);
+
   const handlePurchase = (item: string, price: string, emoji: string) => {
-    const message = `أريد أن أشتري ${emoji} ${item} / ${price} ريال`;
+    const message = `${t('purchaseMessage')} ${emoji} ${item} / ${price} ${userLang === 'ar' ? 'ريال' : userLang === 'en' ? 'Riyals' : 'Riyals'}`;
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
     setShowDialog(false);
@@ -38,7 +65,7 @@ const Index = () => {
     e.preventDefault();
     
     if (!word.trim()) {
-      toast.error("يرجى إدخال كلمة");
+      toast.error(t('errorInput'));
       return;
     }
 
@@ -47,7 +74,11 @@ const Index = () => {
 
     try {
       const { data, error } = await supabase.functions.invoke("word-helper", {
-        body: { word: word.trim() }
+        body: { 
+          word: word.trim(),
+          userLang,
+          targetLang
+        }
       });
 
       if (error) throw error;
@@ -58,10 +89,10 @@ const Index = () => {
       }
 
       setResult(data);
-      toast.success("تم إيجاد الكلمة!");
+      toast.success(t('successMessage'));
     } catch (error) {
       console.error("Error:", error);
-      toast.error("حدث خطأ، يرجى المحاولة مرة أخرى");
+      toast.error(t('errorMessage'));
     } finally {
       setIsLoading(false);
     }
@@ -76,18 +107,29 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-primary flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-primary flex items-center justify-center p-4" dir={userLang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="w-full max-width-2xl">
+        {/* Settings Button */}
+        <div className={`flex ${userLang === 'ar' ? 'justify-start' : 'justify-end'} mb-4`}>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setShowSettings(true)}
+            className="rounded-full hover:bg-card/50"
+          >
+            <Settings className="w-6 h-6 text-primary" />
+          </Button>
+        </div>
         {/* Header */}
         <div className="text-center mb-12 animate-fade-in">
           <div className="inline-flex items-center justify-center w-24 h-24 bg-card rounded-full shadow-glow mb-6">
             <BookOpen className="w-12 h-12 text-primary" />
           </div>
           <h1 className="text-5xl md:text-6xl font-black mb-4 bg-clip-text text-transparent bg-gradient-accent">
-            مساعد الذاكرة
+            {t('appTitle')}
           </h1>
           <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto leading-relaxed">
-            احفظ الكلمات الإنجليزية بسهولة باستخدام كلمات عربية مشابهة في النطق وجمل مضحكة لا تُنسى!
+            {t('appDescription')}
           </p>
         </div>
 
@@ -98,7 +140,7 @@ const Index = () => {
               type="text"
               value={word}
               onChange={(e) => setWord(e.target.value)}
-              placeholder="أدخل كلمة إنجليزية..."
+              placeholder={t('inputPlaceholder')}
               className="flex-1 h-14 text-lg border-2 focus:border-primary transition-all"
               disabled={isLoading}
               dir="ltr"
@@ -110,13 +152,13 @@ const Index = () => {
             >
               {isLoading ? (
                 <>
-                  <Loader2 className="w-5 h-5 ml-2 animate-spin" />
-                  جاري البحث...
+                  <Loader2 className={`w-5 h-5 ${userLang === 'ar' ? 'ml-2' : 'mr-2'} animate-spin`} />
+                  {t('searching')}
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-5 h-5 ml-2" />
-                  ابحث
+                  <Sparkles className={`w-5 h-5 ${userLang === 'ar' ? 'ml-2' : 'mr-2'}`} />
+                  {t('searchButton')}
                 </>
               )}
             </Button>
@@ -136,46 +178,95 @@ const Index = () => {
           </div>
         </Card>
 
+        {/* Settings Dialog */}
+        <Dialog open={showSettings} onOpenChange={setShowSettings}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle className="text-center text-2xl">
+                {t('settingsTitle')}
+              </DialogTitle>
+            </DialogHeader>
+            <div className="space-y-6 mt-4">
+              <div className="space-y-2">
+                <label className="text-sm font-medium">{t('userLanguageLabel')}</label>
+                <Select value={userLang} onValueChange={setUserLang}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {languages.map((lang) => (
+                      <SelectItem key={lang.code} value={lang.code}>
+                        {lang.nativeName}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-medium">{t('targetLanguageLabel')}</label>
+                <Select value={targetLang} onValueChange={setTargetLang}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {languages.map((lang) => (
+                      <SelectItem key={lang.code} value={lang.code}>
+                        {lang.nativeName}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <Button 
+                onClick={saveLanguageSettings}
+                className="w-full h-14 text-lg bg-gradient-primary"
+              >
+                {t('saveSettings')}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+
         {/* Purchase Dialog */}
         <Dialog open={showDialog} onOpenChange={setShowDialog}>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle className="text-center text-2xl">
-                ماذا ستشتري مني اليوم 😊😊 ؟
+                {t('purchaseDialogTitle')}
               </DialogTitle>
             </DialogHeader>
             <div className="space-y-3 mt-4">
               <Button
-                onClick={() => handlePurchase("قهوة", "100", "☕")}
+                onClick={() => handlePurchase(t('coffee'), "100", "☕")}
                 className="w-full h-16 text-xl flex items-center justify-between bg-card hover:bg-accent text-foreground border-2 border-border"
                 variant="outline"
               >
                 <span className="text-3xl">☕</span>
-                <span>100 ريال</span>
+                <span>100 {userLang === 'ar' ? 'ريال' : 'Riyals'}</span>
               </Button>
               <Button
-                onClick={() => handlePurchase("وردة", "500", "🌹")}
+                onClick={() => handlePurchase(t('flower'), "500", "🌹")}
                 className="w-full h-16 text-xl flex items-center justify-between bg-card hover:bg-accent text-foreground border-2 border-border"
                 variant="outline"
               >
                 <span className="text-3xl">🌹</span>
-                <span>500 ريال</span>
+                <span>500 {userLang === 'ar' ? 'ريال' : 'Riyals'}</span>
               </Button>
               <Button
-                onClick={() => handlePurchase("قبعة", "1000", "🎩")}
+                onClick={() => handlePurchase(t('hat'), "1000", "🎩")}
                 className="w-full h-16 text-xl flex items-center justify-between bg-card hover:bg-accent text-foreground border-2 border-border"
                 variant="outline"
               >
                 <span className="text-3xl">🎩</span>
-                <span>1000 ريال</span>
+                <span>1000 {userLang === 'ar' ? 'ریال' : 'Riyals'}</span>
               </Button>
               <Button
-                onClick={() => handlePurchase("تاج", "5000", "👑")}
+                onClick={() => handlePurchase(t('crown'), "5000", "👑")}
                 className="w-full h-16 text-xl flex items-center justify-between bg-card hover:bg-accent text-foreground border-2 border-border"
                 variant="outline"
               >
                 <span className="text-3xl">👑</span>
-                <span>5000 ريال</span>
+                <span>5000 {userLang === 'ar' ? 'ريال' : 'Riyals'}</span>
               </Button>
             </div>
           </DialogContent>
@@ -207,7 +298,7 @@ const Index = () => {
                   <Sparkles className="w-6 h-6 text-secondary" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">كلمة مشابهة في النطق</p>
+                  <p className="text-sm text-muted-foreground">{t('similarWordLabel')}</p>
                   <h3 className="text-3xl font-bold text-secondary">{result.similarWord}</h3>
                 </div>
               </div>
@@ -226,7 +317,7 @@ const Index = () => {
 
         {/* Footer */}
         <div className="text-center mt-12 text-foreground/60 animate-fade-in" style={{ animationDelay: '0.3s' }}>
-          <p className="text-sm">اصنع ذكريات لا تُنسى مع كل كلمة جديدة! 🚀</p>
+          <p className="text-sm">{t('footerMessage')}</p>
         </div>
       </div>
     </div>
