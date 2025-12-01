@@ -11,7 +11,7 @@ serve(async (req) => {
   }
 
   try {
-    const { word } = await req.json();
+    const { word, userLang = 'ar', targetLang = 'en' } = await req.json();
     
     if (!word || typeof word !== "string") {
       return new Response(
@@ -29,24 +29,47 @@ serve(async (req) => {
       );
     }
 
-    const systemPrompt = `أنت مساعد تعليمي مبدع متخصص في مساعدة متعلمي اللغة الإنجليزية العرب.
-مهمتك هي:
-1. تقديم المعنى العربي الدقيق للكلمة الإنجليزية
-2. إيجاد كلمة عربية مشابهة في النطق (phonetically similar) للكلمة الإنجليزية
-3. إنشاء جملة عربية مضحكة وسهلة التذكر تستخدم الكلمة العربية المشابهة في النطق
+    const languageNames: Record<string, string> = {
+      ar: 'Arabic',
+      en: 'English',
+      es: 'Spanish',
+      fr: 'French',
+      de: 'German',
+      it: 'Italian',
+      pt: 'Portuguese',
+      ru: 'Russian',
+      ja: 'Japanese',
+      ko: 'Korean',
+      zh: 'Chinese',
+      hi: 'Hindi',
+      tr: 'Turkish',
+      nl: 'Dutch',
+      pl: 'Polish',
+    };
 
-قواعد مهمة:
-- الكلمة العربية المشابهة يجب أن تكون قريبة جدًا في النطق من الكلمة الإنجليزية
-- الجملة يجب أن تكون مضحكة أو غريبة لتكون سهلة التذكر
-- الجملة يجب أن تربط المعنى بطريقة إبداعية
-- استخدم اللهجة العامية إذا كانت ستجعل الجملة أكثر إضحاكاً
+    const userLanguageName = languageNames[userLang] || 'Arabic';
+    const targetLanguageName = languageNames[targetLang] || 'English';
 
-أجب بتنسيق JSON فقط:
+    const systemPrompt = `You are a creative educational assistant helping language learners.
+Your task:
+1. Provide the meaning of the ${targetLanguageName} word "${word}" in ${userLanguageName}
+2. Find a word in ${userLanguageName} that sounds similar to the pronunciation of "${word}"
+3. Write a funny and memorable sentence in ${userLanguageName} that uses the similar-sounding word
+
+Important rules:
+- The similar word must be phonetically close to "${word}"
+- The sentence must be funny or strange to be memorable
+- The sentence should creatively link the meaning
+- Use colloquial language if it makes it funnier
+
+Respond ONLY in valid JSON format (no markdown, no code blocks):
 {
-  "meaning": "المعنى العربي",
-  "similarWord": "الكلمة العربية المشابهة في النطق",
-  "sentence": "الجملة المضحكة"
-}`;
+  "meaning": "meaning in ${userLanguageName}",
+  "similarWord": "similar sounding word in ${userLanguageName}",
+  "sentence": "funny sentence in ${userLanguageName}"
+}
+
+Remember: ALL text fields must be in ${userLanguageName}, not English.`;
 
     console.log(`Processing word: ${word}`);
 
