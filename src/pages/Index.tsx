@@ -4,7 +4,13 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { BookOpen, Sparkles, Volume2, Loader2 } from "lucide-react";
+import { BookOpen, Sparkles, Volume2, Loader2, Coffee, Flower2, Crown } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 interface WordResult {
   word: string;
@@ -17,6 +23,16 @@ const Index = () => {
   const [word, setWord] = useState("");
   const [result, setResult] = useState<WordResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [showDialog, setShowDialog] = useState(false);
+
+  const phoneNumber = "967773226263";
+
+  const handlePurchase = (item: string, price: string, emoji: string) => {
+    const message = `أريد أن أشتري ${emoji} ${item} / ${price} ريال`;
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+    setShowDialog(false);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,7 +121,65 @@ const Index = () => {
               )}
             </Button>
           </form>
+
+          {/* Developer Info */}
+          <div className="text-center mt-6 space-y-2">
+            <p className="text-lg font-semibold text-foreground">
+              Fuad Mohammad Ali Almesbahi
+            </p>
+            <button
+              onClick={() => setShowDialog(true)}
+              className="text-blue-500 hover:text-blue-600 underline text-lg font-medium transition-colors"
+            >
+              {phoneNumber}
+            </button>
+          </div>
         </Card>
+
+        {/* Purchase Dialog */}
+        <Dialog open={showDialog} onOpenChange={setShowDialog}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle className="text-center text-2xl">
+                ماذا ستشتري مني اليوم 😊😊 ؟
+              </DialogTitle>
+            </DialogHeader>
+            <div className="space-y-3 mt-4">
+              <Button
+                onClick={() => handlePurchase("قهوة", "100", "☕")}
+                className="w-full h-16 text-xl flex items-center justify-between bg-card hover:bg-accent text-foreground border-2 border-border"
+                variant="outline"
+              >
+                <span className="text-3xl">☕</span>
+                <span>100 ريال</span>
+              </Button>
+              <Button
+                onClick={() => handlePurchase("وردة", "500", "🌹")}
+                className="w-full h-16 text-xl flex items-center justify-between bg-card hover:bg-accent text-foreground border-2 border-border"
+                variant="outline"
+              >
+                <span className="text-3xl">🌹</span>
+                <span>500 ريال</span>
+              </Button>
+              <Button
+                onClick={() => handlePurchase("قبعة", "1000", "🎩")}
+                className="w-full h-16 text-xl flex items-center justify-between bg-card hover:bg-accent text-foreground border-2 border-border"
+                variant="outline"
+              >
+                <span className="text-3xl">🎩</span>
+                <span>1000 ريال</span>
+              </Button>
+              <Button
+                onClick={() => handlePurchase("تاج", "5000", "👑")}
+                className="w-full h-16 text-xl flex items-center justify-between bg-card hover:bg-accent text-foreground border-2 border-border"
+                variant="outline"
+              >
+                <span className="text-3xl">👑</span>
+                <span>5000 ريال</span>
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
 
         {/* Results */}
         {result && (
