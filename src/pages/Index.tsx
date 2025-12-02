@@ -107,7 +107,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-primary flex items-center justify-center p-4" dir={userLang === 'ar' ? 'rtl' : 'ltr'}>
+    <div className="min-h-screen bg-background flex items-center justify-center p-4" dir={userLang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="w-full max-width-2xl">
         {/* Settings Button */}
         <div className={`flex ${userLang === 'ar' ? 'justify-start' : 'justify-end'} mb-4`}>
@@ -115,17 +115,17 @@ const Index = () => {
             variant="ghost"
             size="icon"
             onClick={() => setShowSettings(true)}
-            className="rounded-full hover:bg-card/50"
+            className="rounded-full hover:bg-primary/10"
           >
-            <Settings className="w-10 h-10 text-white" />
+            <Settings className="w-10 h-10 text-primary" />
           </Button>
         </div>
         {/* Header */}
         <div className="text-center mb-12 animate-fade-in">
-          <div className="inline-flex items-center justify-center w-24 h-24 bg-card rounded-full shadow-glow mb-6">
+          <div className="inline-flex items-center justify-center w-24 h-24 bg-card rounded-full shadow-glow mb-6 border-2 border-primary/20">
             <Medal className="w-12 h-12 text-primary" />
           </div>
-          <h1 className="text-5xl md:text-6xl font-playfair font-semibold mb-4 text-white tracking-wide">
+          <h1 className="text-5xl md:text-6xl font-playfair font-semibold mb-4 text-primary tracking-wide">
             Momtaz
           </h1>
           <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto leading-relaxed">
@@ -305,10 +305,10 @@ const Index = () => {
             </Card>
 
             {/* Sentence Card */}
-            <Card className="p-10 shadow-glow bg-gradient-primary border-0 text-card relative overflow-hidden">
-              <div className="absolute top-4 left-4 text-6xl opacity-20">"</div>
-              <div className="absolute bottom-4 right-4 text-6xl opacity-20">"</div>
-              <p className="text-2xl md:text-3xl leading-relaxed text-center font-bold relative z-10">
+            <Card className="p-10 shadow-glow bg-gradient-primary border-0 relative overflow-hidden">
+              <div className="absolute top-4 left-4 text-6xl opacity-20 text-white">"</div>
+              <div className="absolute bottom-4 right-4 text-6xl opacity-20 text-white">"</div>
+              <p className="text-2xl md:text-3xl leading-relaxed text-center font-bold relative z-10 text-white">
                 {result.sentence}
               </p>
             </Card>
