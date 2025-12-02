@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { BookOpen, Sparkles, Volume2, Loader2, Settings } from "lucide-react";
+import { BookOpen, Sparkles, Volume2, Loader2, Medal } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { languages, getTranslation } from "@/lib/translations";
+import { languages, getTranslation, getLanguageName } from "@/lib/translations";
 
 interface WordResult {
   word: string;
@@ -117,7 +117,7 @@ const Index = () => {
             onClick={() => setShowSettings(true)}
             className="rounded-full hover:bg-card/50"
           >
-            <Settings className="w-8 h-8 text-white" />
+            <Medal className="w-10 h-10 text-white" />
           </Button>
         </div>
         {/* Header */}
@@ -140,7 +140,7 @@ const Index = () => {
               type="text"
               value={word}
               onChange={(e) => setWord(e.target.value)}
-              placeholder={t('inputPlaceholder')}
+              placeholder={`${t('inputPlaceholder').replace('...', '')} ${getLanguageName(targetLang, userLang)}...`}
               className="flex-1 h-14 text-lg border-2 focus:border-primary transition-all"
               disabled={isLoading}
               dir="ltr"

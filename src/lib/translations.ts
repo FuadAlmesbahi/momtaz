@@ -352,3 +352,15 @@ export const translations: Record<string, Record<string, string>> = {
 export const getTranslation = (lang: string, key: string): string => {
   return translations[lang]?.[key] || translations['ar'][key] || key;
 };
+
+export const getLanguageName = (langCode: string, inLang: string): string => {
+  const lang = languages.find(l => l.code === langCode);
+  if (!lang) return langCode;
+  
+  const languageNames: Record<string, Record<string, string>> = {
+    ar: { ar: 'العربية', en: 'الإنجليزية', es: 'الإسبانية', fr: 'الفرنسية', de: 'الألمانية', it: 'الإيطالية', pt: 'البرتغالية', ru: 'الروسية', ja: 'اليابانية', ko: 'الكورية', zh: 'الصينية', hi: 'الهندية', tr: 'التركية', nl: 'الهولندية', pl: 'البولندية' },
+    en: { ar: 'Arabic', en: 'English', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', ru: 'Russian', ja: 'Japanese', ko: 'Korean', zh: 'Chinese', hi: 'Hindi', tr: 'Turkish', nl: 'Dutch', pl: 'Polish' },
+  };
+  
+  return languageNames[inLang]?.[langCode] || lang.nativeName;
+};
