@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { BookOpen, Sparkles, Volume2, Loader2, Medal } from "lucide-react";
+import { Medal, Sparkles, Volume2, Loader2, Settings } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -117,13 +117,13 @@ const Index = () => {
             onClick={() => setShowSettings(true)}
             className="rounded-full hover:bg-card/50"
           >
-            <Medal className="w-10 h-10 text-white" />
+            <Settings className="w-10 h-10 text-white" />
           </Button>
         </div>
         {/* Header */}
         <div className="text-center mb-12 animate-fade-in">
           <div className="inline-flex items-center justify-center w-24 h-24 bg-card rounded-full shadow-glow mb-6">
-            <BookOpen className="w-12 h-12 text-primary" />
+            <Medal className="w-12 h-12 text-primary" />
           </div>
           <h1 className="text-5xl md:text-6xl font-playfair font-semibold mb-4 text-white tracking-wide">
             Momtaz
