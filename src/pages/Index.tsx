@@ -117,7 +117,7 @@ const Index = () => {
             onClick={() => setShowSettings(true)}
             className="rounded-full hover:bg-card/50"
           >
-            <Settings className="w-6 h-6 text-primary" />
+            <Settings className="w-6 h-6 text-white" />
           </Button>
         </div>
         {/* Header */}
@@ -125,8 +125,8 @@ const Index = () => {
           <div className="inline-flex items-center justify-center w-24 h-24 bg-card rounded-full shadow-glow mb-6">
             <BookOpen className="w-12 h-12 text-primary" />
           </div>
-          <h1 className="text-5xl md:text-6xl font-black mb-4 bg-clip-text text-transparent bg-gradient-accent">
-            {t('appTitle')}
+          <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4 text-white tracking-wide">
+            Momtaz
           </h1>
           <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto leading-relaxed">
             {t('appDescription')}
