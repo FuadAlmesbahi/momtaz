@@ -306,7 +306,7 @@ const Index = () => {
                 <Button
                   variant="ghost"
                   size="icon"
-                  onClick={() => speakWord(result.similarWord, targetLang)}
+                  onClick={() => speakWord(result.similarWord, userLang)}
                   className="hover:bg-secondary/10"
                 >
                   <Volume2 className="w-6 h-6 text-secondary" />
