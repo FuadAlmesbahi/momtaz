@@ -19,7 +19,7 @@ export const languages = [
 export const translations: Record<string, Record<string, string>> = {
   ar: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: 'احفظ الكلمات بسهولة باستخدام كلمات مشابهة في النطق وجمل مضحكة لا تُنسى!',
+    appDescription: 'احفظ كلمات اللغة {targetLang} بسهولة بإيجاد كلمات مشابهة لها في النطق في اللغة {userLang}.. وجمل مضحكة لا تُنسى!',
     inputPlaceholder: 'أدخل كلمة...',
     searchButton: 'ابحث',
     searching: 'جاري البحث...',
@@ -41,7 +41,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   en: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: 'Memorize words easily using similar-sounding words and funny unforgettable sentences!',
+    appDescription: 'Memorize {targetLang} words easily by finding similar-sounding words in {userLang}.. and funny unforgettable sentences!',
     inputPlaceholder: 'Enter a word...',
     searchButton: 'Search',
     searching: 'Searching...',
@@ -63,7 +63,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   es: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: '¡Memoriza palabras fácilmente usando palabras de sonido similar y frases divertidas inolvidables!',
+    appDescription: '¡Memoriza palabras en {targetLang} fácilmente encontrando palabras similares en {userLang}.. y frases divertidas inolvidables!',
     inputPlaceholder: 'Ingresa una palabra...',
     searchButton: 'Buscar',
     searching: 'Buscando...',
@@ -85,7 +85,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   fr: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: 'Mémorisez des mots facilement en utilisant des mots similaires et des phrases amusantes inoubliables!',
+    appDescription: 'Mémorisez des mots en {targetLang} facilement en trouvant des mots similaires en {userLang}.. et des phrases amusantes inoubliables!',
     inputPlaceholder: 'Entrez un mot...',
     searchButton: 'Rechercher',
     searching: 'Recherche...',
@@ -107,7 +107,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   de: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: 'Merken Sie sich Wörter leicht mit ähnlich klingenden Wörtern und lustigen unvergesslichen Sätzen!',
+    appDescription: 'Merken Sie sich {targetLang} Wörter leicht, indem Sie ähnliche Wörter auf {userLang} finden.. und lustige unvergessliche Sätze!',
     inputPlaceholder: 'Geben Sie ein Wort ein...',
     searchButton: 'Suchen',
     searching: 'Suche...',
@@ -129,7 +129,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   it: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: 'Memorizza le parole facilmente usando parole dal suono simile e frasi divertenti indimenticabili!',
+    appDescription: 'Memorizza le parole in {targetLang} facilmente trovando parole simili in {userLang}.. e frasi divertenti indimenticabili!',
     inputPlaceholder: 'Inserisci una parola...',
     searchButton: 'Cerca',
     searching: 'Ricerca...',
@@ -151,7 +151,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   pt: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: 'Memorize palavras facilmente usando palavras de som semelhante e frases engraçadas inesquecíveis!',
+    appDescription: 'Memorize palavras em {targetLang} facilmente encontrando palavras semelhantes em {userLang}.. e frases engraçadas inesquecíveis!',
     inputPlaceholder: 'Digite uma palavra...',
     searchButton: 'Pesquisar',
     searching: 'Pesquisando...',
@@ -173,7 +173,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   ru: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: 'Запоминайте слова легко, используя похожие по звучанию слова и забавные незабываемые предложения!',
+    appDescription: 'Запоминайте слова на {targetLang} легко, находя похожие слова на {userLang}.. и забавные незабываемые предложения!',
     inputPlaceholder: 'Введите слово...',
     searchButton: 'Поиск',
     searching: 'Поиск...',
@@ -195,7 +195,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   ja: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: '似た音の単語と面白い忘れられない文を使って、簡単に単語を覚えましょう！',
+    appDescription: '{targetLang}の単語を{userLang}の似た音の単語を見つけて簡単に覚えましょう！面白い忘れられない文も！',
     inputPlaceholder: '単語を入力...',
     searchButton: '検索',
     searching: '検索中...',
@@ -217,7 +217,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   ko: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: '비슷한 소리의 단어와 재미있는 잊을 수 없는 문장을 사용하여 쉽게 단어를 암기하세요!',
+    appDescription: '{userLang}에서 비슷한 소리의 단어를 찾아 {targetLang} 단어를 쉽게 암기하세요! 재미있는 잊을 수 없는 문장도!',
     inputPlaceholder: '단어를 입력하세요...',
     searchButton: '검색',
     searching: '검색 중...',
@@ -239,7 +239,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   zh: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: '使用发音相似的单词和有趣难忘的句子轻松记忆单词！',
+    appDescription: '通过在{userLang}中找到发音相似的单词，轻松记忆{targetLang}单词！还有有趣难忘的句子！',
     inputPlaceholder: '输入一个单词...',
     searchButton: '搜索',
     searching: '搜索中...',
@@ -261,7 +261,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   hi: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: 'समान ध्वनि वाले शब्दों और मज़ेदार अविस्मरणीय वाक्यों का उपयोग करके आसानी से शब्द याद करें!',
+    appDescription: '{userLang} में समान ध्वनि वाले शब्द खोजकर {targetLang} शब्दों को आसानी से याद करें! मज़ेदार अविस्मरणीय वाक्य भी!',
     inputPlaceholder: 'एक शब्द दर्ज करें...',
     searchButton: 'खोजें',
     searching: 'खोज रहे हैं...',
@@ -283,7 +283,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   tr: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: 'Benzer sesli kelimeler ve komik unutulmaz cümleler kullanarak kelimeleri kolayca ezberleyin!',
+    appDescription: '{userLang} dilinde benzer sesli kelimeler bularak {targetLang} kelimelerini kolayca ezberleyin! Komik unutulmaz cümleler de!',
     inputPlaceholder: 'Bir kelime girin...',
     searchButton: 'Ara',
     searching: 'Aranıyor...',
@@ -305,7 +305,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   nl: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: 'Onthoud woorden gemakkelijk met gelijkklinkende woorden en grappige onvergetelijke zinnen!',
+    appDescription: 'Onthoud {targetLang} woorden gemakkelijk door gelijkklinkende woorden te vinden in {userLang}! En grappige onvergetelijke zinnen!',
     inputPlaceholder: 'Voer een woord in...',
     searchButton: 'Zoeken',
     searching: 'Zoeken...',
@@ -327,7 +327,7 @@ export const translations: Record<string, Record<string, string>> = {
   },
   pl: {
     appTitle: 'مساعد الذاكرة',
-    appDescription: 'Zapamiętuj słowa łatwo używając podobnie brzmiących słów i zabawnych niezapomnianych zdań!',
+    appDescription: 'Zapamiętuj słowa {targetLang} łatwo, znajdując podobnie brzmiące słowa w {userLang}! I zabawne niezapomniane zdania!',
     inputPlaceholder: 'Wprowadź słowo...',
     searchButton: 'Szukaj',
     searching: 'Wyszukiwanie...',
