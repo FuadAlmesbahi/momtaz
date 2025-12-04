@@ -35,14 +35,20 @@ const Index = () => {
   const [showSettings, setShowSettings] = useState(false);
   const [userLang, setUserLang] = useState("ar");
   const [targetLang, setTargetLang] = useState("en");
+  const [adImageUrl, setAdImageUrl] = useState("/images/ad-banner.png");
+  const [adLink, setAdLink] = useState("");
 
   const phoneNumber = "967773226263";
 
   useEffect(() => {
     const savedUserLang = localStorage.getItem("userLang");
     const savedTargetLang = localStorage.getItem("targetLang");
+    const savedAdImage = localStorage.getItem("adImageUrl");
+    const savedAdLink = localStorage.getItem("adLink");
     if (savedUserLang) setUserLang(savedUserLang);
     if (savedTargetLang) setTargetLang(savedTargetLang);
+    if (savedAdImage) setAdImageUrl(savedAdImage);
+    if (savedAdLink) setAdLink(savedAdLink);
   }, []);
 
   const saveLanguageSettings = () => {
@@ -330,6 +336,37 @@ const Index = () => {
         {/* Footer */}
         <div className="text-center mt-12 text-foreground/60 animate-fade-in" style={{ animationDelay: '0.3s' }}>
           <p className="text-sm">{t('footerMessage')}</p>
+        </div>
+
+        {/* Ad Banner */}
+        {adImageUrl && (
+          <div className="mt-8 animate-fade-in">
+            {adLink ? (
+              <a href={adLink} target="_blank" rel="noopener noreferrer">
+                <img
+                  src={adImageUrl}
+                  alt="Advertisement"
+                  className="w-full max-w-md mx-auto rounded-lg shadow-lg hover:shadow-xl transition-shadow cursor-pointer"
+                />
+              </a>
+            ) : (
+              <img
+                src={adImageUrl}
+                alt="Advertisement"
+                className="w-full max-w-md mx-auto rounded-lg shadow-lg"
+              />
+            )}
+          </div>
+        )}
+
+        {/* Admin Link */}
+        <div className="text-center mt-6">
+          <a
+            href="/admin"
+            className="text-xs text-muted-foreground/30 hover:text-muted-foreground/60 transition-colors"
+          >
+            •
+          </a>
         </div>
       </div>
     </div>
