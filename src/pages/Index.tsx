@@ -129,7 +129,9 @@ const Index = () => {
             Momtaz
           </h1>
           <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto leading-relaxed">
-            {t('appDescription')}
+            {t('appDescription')
+              .replace('{targetLang}', getLanguageName(targetLang, userLang))
+              .replace('{userLang}', getLanguageName(userLang, userLang))}
           </p>
         </div>
 
