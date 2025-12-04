@@ -282,7 +282,7 @@ const Index = () => {
                 <Button
                   variant="ghost"
                   size="icon"
-                  onClick={() => speakWord(result.word, 'en-US')}
+                  onClick={() => speakWord(result.word, targetLang)}
                   className="hover:bg-accent/10"
                 >
                   <Volume2 className="w-6 h-6 text-accent" />
@@ -293,14 +293,24 @@ const Index = () => {
 
             {/* Similar Word Card */}
             <Card className="p-8 shadow-lg bg-card border-2 border-secondary/20 hover:border-secondary/40 transition-all">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center">
-                  <Sparkles className="w-6 h-6 text-secondary" />
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center">
+                    <Sparkles className="w-6 h-6 text-secondary" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">{t('similarWordLabel')}</p>
+                    <h3 className="text-3xl font-bold text-secondary">{result.similarWord}</h3>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">{t('similarWordLabel')}</p>
-                  <h3 className="text-3xl font-bold text-secondary">{result.similarWord}</h3>
-                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => speakWord(result.similarWord, targetLang)}
+                  className="hover:bg-secondary/10"
+                >
+                  <Volume2 className="w-6 h-6 text-secondary" />
+                </Button>
               </div>
             </Card>
 
